@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "title": "TruVis Tech — Trusted Technology Partner | GCC · Europe · USA · Africa",
+    "description": "TruVis Tech is a full-cycle technology partner delivering custom software, AI, mobile apps, web platforms and advisory across GCC, Europe, USA and Africa."
+  },
+  "nav": {
+    "services": "Services",
+    "industries": "Industries",
+    "company": "Company",
+    "approach": "Our Approach",
+    "offices": "Global Offices",
+    "profile": "Company Profile",
+    "consultation": "Free Consultation"
+  },
+  "hero": {
+    "badge": "Full-Cycle Technology Partner — 4 Global Regions",
+    "cta_primary": "Get a Free Consultation",
+    "cta_secondary": "Explore services"
+  },
+  "contact": {
+    "submit": "Send My Project Brief →",
+    "submitting": "Sending…",
+    "success": "✓ Sent! We'll be in touch within 24 hours.",
+    "error": "Something went wrong. Please try again.",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Work Email",
+    "phone": "Phone / WhatsApp",
+    "organisation": "Organisation",
+    "region": "Region",
+    "service": "Service of Interest",
+    "message": "Tell Us About Your Project",
+    "selectRegion": "Select your region…",
+    "selectService": "Select a service…",
+    "disclaimer": "All enquiries are treated with strict confidentiality. NDA available on request. By submitting you agree to our Privacy Policy."
+  },
+  "footer": {
+    "copyright": "© 2025 TruVis Tech. A division of TruVis International Services. All rights reserved. Abu Dhabi · London · New York · Nairobi"
+  }
+}

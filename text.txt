@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>TruVis Tech — Trusted Technology Partner | GCC · Europe · USA · Africa</title>
+<meta name="description" content="TruVis Tech is a full-cycle technology partner delivering custom software, AI, mobile apps, web platforms and advisory across GCC, Europe, USA and Africa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─── DESIGN TOKENS ──────────────────────────── */
+:root{
+  /* Core palette — deep navy + electric azure + warm ivory */
+  --ink:        #0A0F1E;   /* near-black headlines */
+  --navy:       #0D2240;   /* primary brand dark */
+  --navy-md:    #133260;   /* mid navy */
+  --azure:      #0073E6;   /* electric blue CTA */
+  --azure-lt:   #2390FF;   /* lighter hover */
+  --azure-glow: rgba(0,115,230,.18);
+  --ivory:      #FAF8F5;   /* warm off-white bg */
+  --ivory-2:    #F2EFE9;   /* card bg */
+  --ivory-3:    #E8E3DB;   /* borders */
+  --white:      #FFFFFF;
+  --slate:      #4A5568;   /* body text */
+  --slate-lt:   #718096;   /* muted text */
+  --border:     rgba(10,15,30,.09);
+  --border-md:  rgba(10,15,30,.06);
+  /* Type */
+  --font-head:  'Plus Jakarta Sans', sans-serif;
+  --font-body:  'Inter', sans-serif;
+  /* Spacing & radius */
+  --r-sm: 6px; --r-md: 12px; --r-lg: 20px;
+  --ease: cubic-bezier(.25,.46,.45,.94);
+  --ease2: cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px;scroll-padding-top:80px}
+body{background:var(--ivory);color:var(--ink);font-family:var(--font-body);font-weight:400;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+
+/* ─── SCROLLBAR ──────────────────────────────── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--ivory)}
+::-webkit-scrollbar-thumb{background:var(--navy);border-radius:2px}
+::selection{background:var(--azure);color:#fff}
+
+/* ─── ANNOUNCE BAR ───────────────────────────── */
+.ann{background:var(--navy);color:rgba(255,255,255,.7);font-family:var(--font-body);font-size:.74rem;text-align:center;padding:.55rem 1rem;letter-spacing:.02em}
+.ann strong{color:#fff;font-weight:600}
+.ann a{color:var(--azure-lt);text-decoration:underline;margin-left:.4rem;transition:opacity .2s}
+.ann a:hover{opacity:.8}
+
+/* ─── NAV ────────────────────────────────────── */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(250,248,245,.0);transition:background .35s,box-shadow .35s,top .3s}
+nav.scrolled{background:rgba(250,248,245,.97);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 1px 0 var(--border),0 4px 20px rgba(0,0,0,.05)}
+.nav-wrap{max-width:1340px;margin:0 auto;padding:0 3rem;height:72px;display:flex;align-items:center;gap:2rem}
+
+/* Logo */
+.logo{display:flex;align-items:center;gap:.8rem;flex-shrink:0}
+.logo-icon{width:38px;height:38px;background:var(--navy);border-radius:10px;display:grid;place-items:center;flex-shrink:0;transition:background .25s}
+.logo:hover .logo-icon{background:var(--azure)}
+.logo-icon svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8}
+.logo-text .l1{font-family:var(--font-head);font-size:1.1rem;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1}
+.logo-text .l2{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--slate-lt);margin-top:2px}
+
+/* Desktop nav */
+.nav-links{display:flex;align-items:center;gap:.1rem;list-style:none;margin-left:1rem;flex:1}
+.nav-item{position:relative}
+.nav-btn{display:flex;align-items:center;gap:.35rem;padding:.5rem .95rem;font-family:var(--font-body);font-size:.8rem;font-weight:500;color:var(--slate);border-radius:var(--r-sm);cursor:pointer;transition:all .2s;white-space:nowrap;background:none;border:none}
+.nav-btn svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .25s}
+.nav-btn:hover,.nav-item.open .nav-btn{color:var(--ink);background:rgba(10,15,30,.05)}
+.nav-item.open .nav-btn svg{transform:rotate(180deg)}
+a.nav-btn:hover{color:var(--ink)}
+
+/* Mega dropdown */
+.drop{position:absolute;top:calc(100% + 10px);left:0;background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.2rem;box-shadow:0 24px 64px rgba(0,0,0,.13),0 4px 12px rgba(0,0,0,.06);opacity:0;pointer-events:none;transform:translateY(10px) scale(.98);transition:all .28s var(--ease2);min-width:580px;display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+.drop.narrow{min-width:240px;grid-template-columns:1fr}
+.nav-item.open .drop{opacity:1;pointer-events:all;transform:translateY(0) scale(1)}
+.dd{display:flex;align-items:flex-start;gap:.9rem;padding:.85rem 1rem;border-radius:var(--r-md);cursor:pointer;transition:background .2s}
+.dd:hover{background:var(--ivory)}
+.dd-ico{width:38px;height:38px;border-radius:9px;background:var(--ivory-2);display:grid;place-items:center;font-size:1rem;flex-shrink:0;transition:background .2s}
+.dd:hover .dd-ico{background:var(--azure-glow)}
+.dd-lbl{font-family:var(--font-head);font-size:.84rem;font-weight:700;color:var(--ink);margin-bottom:.15rem;line-height:1.2}
+.dd-txt{font-size:.73rem;color:var(--slate-lt);line-height:1.45}
+.drop-divider{grid-column:1/-1;height:1px;background:var(--border-md);margin:.3rem 0}
+
+/* Nav actions */
+.nav-right{display:flex;align-items:center;gap:.75rem;margin-left:auto;flex-shrink:0}
+.btn-ghost-nav{font-size:.79rem;font-weight:500;color:var(--slate);padding:.5rem 1rem;border-radius:var(--r-sm);transition:all .2s;border:1px solid transparent}
+.btn-ghost-nav:hover{color:var(--ink);border-color:var(--border);background:var(--ivory-2)}
+.btn-cta-nav{font-family:var(--font-head);font-size:.79rem;font-weight:700;letter-spacing:.01em;color:#fff;background:var(--azure);padding:.6rem 1.4rem;border-radius:var(--r-sm);border:none;cursor:pointer;transition:all .25s}
+.btn-cta-nav:hover{background:var(--azure-lt);transform:translateY(-1px);box-shadow:0 6px 22px var(--azure-glow)}
+
+/* Hamburger */
+.burger{display:none;flex-direction:column;gap:5px;padding:.6rem;cursor:pointer;border:none;background:none;border-radius:var(--r-sm)}
+.burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:all .3s;display:block}
+.burger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.burger.open span:nth-child(2){opacity:0;transform:translateX(8px)}
+.burger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* Mobile menu */
+.mob-nav{display:none;position:fixed;top:72px;left:0;right:0;bottom:0;background:var(--white);z-index:998;overflow-y:auto;padding:1.5rem 2rem 3rem;opacity:0;pointer-events:none;transition:opacity .25s;border-top:1px solid var(--border)}
+.mob-nav.open{opacity:1;pointer-events:all}
+.mob-head{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--slate-lt);padding:.8rem 0 .5rem;border-top:1px solid var(--border);margin-top:.8rem}
+.mob-head:first-child{border-top:none;margin-top:0}
+.mob-a{display:flex;align-items:center;gap:.5rem;padding:.6rem 0;font-size:.92rem;font-weight:500;color:var(--ink);border-bottom:1px solid var(--border-md)}
+.mob-cta-btn{display:block;width:100%;margin-top:1.8rem;text-align:center;background:var(--azure);color:#fff;font-family:var(--font-head);font-weight:700;font-size:.9rem;padding:1rem;border-radius:var(--r-md)}
+
+/* ─── SHARED LAYOUT ──────────────────────────── */
+.wrap{max-width:1340px;margin:0 auto;padding:0 3rem}
+.section{padding:7.5rem 0}
+.sec-eyebrow{display:inline-flex;align-items:center;gap:.7rem;font-family:var(--font-body);font-size:.7rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--azure);margin-bottom:1.1rem}
+.sec-eyebrow::before{content:'';width:24px;height:2px;background:var(--azure);border-radius:2px}
+h2.sec-h{font-family:var(--font-head);font-size:clamp(2rem,3.2vw,3.2rem);font-weight:800;letter-spacing:-.04em;line-height:1.06;color:var(--ink)}
+h2.sec-h .muted{color:var(--slate-lt)}
+.sec-p{font-size:.97rem;color:var(--slate);line-height:1.88;max-width:540px;margin-top:.9rem}
+.btn-pry{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-head);font-weight:700;font-size:.82rem;letter-spacing:.02em;color:#fff;background:var(--azure);padding:.85rem 1.9rem;border-radius:var(--r-sm);border:none;cursor:pointer;transition:all .3s;white-space:nowrap}
+.btn-pry:hover{background:var(--azure-lt);transform:translateY(-2px);box-shadow:0 14px 40px var(--azure-glow)}
+.btn-sec{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-head);font-weight:700;font-size:.82rem;letter-spacing:.02em;color:var(--ink);background:transparent;padding:.85rem 1.9rem;border-radius:var(--r-sm);border:1.5px solid var(--ivory-3);cursor:pointer;transition:all .3s}
+.btn-sec:hover{border-color:var(--navy);background:var(--ivory-2);transform:translateY(-1px)}
+.btn-navy{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-head);font-weight:700;font-size:.82rem;letter-spacing:.02em;color:#fff;background:var(--navy);padding:.85rem 1.9rem;border-radius:var(--r-sm);border:none;cursor:pointer;transition:all .3s}
+.btn-navy:hover{background:var(--navy-md);transform:translateY(-2px);box-shadow:0 12px 36px rgba(13,34,64,.28)}
+
+/* ─── HERO ───────────────────────────────────── */
+#hero{padding-top:72px;background:var(--navy);min-height:100vh;display:flex;flex-direction:column;position:relative;overflow:hidden}
+/* Geometric background */
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,115,230,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,115,230,.055) 1px,transparent 1px);background-size:56px 56px;pointer-events:none}
+.hero-orb1{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(0,115,230,.2) 0%,transparent 68%);top:-200px;right:-150px;pointer-events:none}
+.hero-orb2{position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(0,115,230,.1) 0%,transparent 70%);bottom:60px;left:-80px;pointer-events:none}
+.hero-line{position:absolute;top:0;left:50%;width:1px;height:100%;background:linear-gradient(to bottom,transparent,rgba(0,115,230,.15),transparent);pointer-events:none}
+
+.hero-inner{flex:1;display:grid;grid-template-columns:1.15fr 1fr;gap:4rem;align-items:center;padding:5rem 3rem 5rem;max-width:1340px;margin:0 auto;width:100%}
+
+/* Hero left */
+.hero-badge{display:inline-flex;align-items:center;gap:.6rem;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.12);padding:.38rem 1rem;border-radius:100px;margin-bottom:2rem;opacity:0;animation:rise .8s var(--ease) .15s forwards}
+.hero-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--azure-lt);animation:blink 2.5s infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
+h1.hero-h1{font-family:var(--font-head);font-size:clamp(2.8rem,4.8vw,5.6rem);font-weight:800;line-height:.98;letter-spacing:-.05em;color:#fff;margin-bottom:2rem;opacity:0;animation:rise .9s var(--ease) .3s forwards}
+h1.hero-h1 em{font-style:normal;display:block;background:linear-gradient(90deg,var(--azure-lt),#60c8ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+h1.hero-h1 .dim{color:rgba(255,255,255,.28)}
+.hero-p{font-size:1.05rem;color:rgba(255,255,255,.52);line-height:1.82;max-width:500px;margin-bottom:2.8rem;opacity:0;animation:rise .9s var(--ease) .45s forwards;font-weight:300}
+.hero-actions{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;opacity:0;animation:rise .9s var(--ease) .6s forwards}
+.btn-hero-ghost{display:inline-flex;align-items:center;gap:.5rem;font-size:.84rem;font-weight:500;color:rgba(255,255,255,.45);transition:color .25s}
+.btn-hero-ghost:hover{color:#fff}
+.btn-hero-ghost .arr{transition:transform .25s}
+.btn-hero-ghost:hover .arr{transform:translateX(4px)}
+
+/* Trust proof */
+.hero-proof{margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,.07);opacity:0;animation:rise .9s var(--ease) .78s forwards}
+.proof-label{font-size:.67rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:1rem}
+.proof-logos{display:flex;align-items:center;gap:2.5rem;flex-wrap:wrap}
+.p-logo{font-family:var(--font-head);font-size:.8rem;font-weight:700;color:rgba(255,255,255,.18);letter-spacing:.04em;transition:color .3s;cursor:default}
+.p-logo:hover{color:rgba(255,255,255,.42)}
+
+/* Hero right — stat card */
+.hero-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-lg);padding:2.5rem;backdrop-filter:blur(12px);opacity:0;animation:rise 1.1s var(--ease) .55s forwards}
+.hc-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem}
+.hc-stat{padding:1.4rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:var(--r-md);transition:background .3s}
+.hc-stat:hover{background:rgba(0,115,230,.12)}
+.hc-n{font-family:var(--font-head);font-size:2.4rem;font-weight:800;color:#fff;letter-spacing:-.05em;line-height:1}
+.hc-n span{color:var(--azure-lt)}
+.hc-l{font-size:.68rem;color:rgba(255,255,255,.35);margin-top:.3rem;letter-spacing:.05em}
+.hc-services{display:flex;flex-direction:column;gap:.45rem}
+.hc-row{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:9px;cursor:default;transition:all .25s}
+.hc-row:hover{background:rgba(0,115,230,.1);border-color:rgba(0,115,230,.25)}
+.hc-row-label{font-size:.8rem;font-weight:500;color:rgba(255,255,255,.65)}
+.hc-row-ico{font-size:.72rem;color:var(--azure-lt);opacity:0;transition:opacity .25s,transform .25s;transform:translateX(-4px)}
+.hc-row:hover .hc-row-ico{opacity:1;transform:translateX(0)}
+
+/* ─── TRUST STRIP ────────────────────────────── */
+#trust{background:var(--white);border-bottom:1px solid var(--border);padding:3rem 0}
+.trust-inner{display:flex;align-items:center;justify-content:center;gap:3.5rem;flex-wrap:wrap}
+.trust-divider{width:1px;height:22px;background:var(--border);display:none}
+.trust-lbl{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--slate-lt);white-space:nowrap}
+.trust-logos{display:flex;align-items:center;gap:3rem;flex-wrap:wrap;justify-content:center}
+.t-logo{font-family:var(--font-head);font-size:.82rem;font-weight:700;color:var(--ivory-3);letter-spacing:.04em;transition:color .3s;cursor:default}
+.t-logo:hover{color:var(--slate-lt)}
+
+/* ─── ABOUT ──────────────────────────────────── */
+#about{background:var(--ivory)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.about-quote-block{border-left:3px solid var(--azure);padding-left:1.8rem;margin-bottom:2.5rem}
+.about-quote-text{font-family:var(--font-head);font-size:clamp(1.2rem,1.9vw,1.65rem);font-weight:700;line-height:1.35;letter-spacing:-.025em;color:var(--ink);margin-bottom:.5rem}
+.about-quote-attr{font-size:.73rem;color:var(--slate-lt);letter-spacing:.06em;text-transform:uppercase}
+.about-body p{font-size:.93rem;color:var(--slate);line-height:1.9;margin-bottom:1rem}
+.about-body strong{color:var(--ink);font-weight:600}
+.about-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem}
+.chip{font-size:.72rem;font-weight:500;color:var(--ink);background:var(--ivory-2);border:1px solid var(--border);padding:.3rem .9rem;border-radius:100px;letter-spacing:.01em}
+.about-pillars{display:flex;flex-direction:column;gap:1px;background:var(--border)}
+.pillar{background:var(--white);padding:1.6rem 1.8rem;display:flex;gap:1.2rem;align-items:flex-start;transition:background .25s}
+.pillar:first-child{border-radius:var(--r-lg) var(--r-lg) 0 0}
+.pillar:last-child{border-radius:0 0 var(--r-lg) var(--r-lg)}
+.pillar:hover{background:var(--ivory)}
+.p-ico{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#e8f0fe,#dce8ff);display:grid;place-items:center;font-size:1.1rem;flex-shrink:0}
+.p-title{font-family:var(--font-head);font-size:.9rem;font-weight:700;color:var(--ink);margin-bottom:.2rem}
+.p-desc{font-size:.78rem;color:var(--slate);line-height:1.6}
+
+/* ─── SERVICES ───────────────────────────────── */
+#services{background:var(--white)}
+.svc-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem;margin-bottom:3.5rem}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.svc-card{background:var(--ivory);border:1px solid var(--border);border-radius:var(--r-lg);padding:2.2rem;display:flex;flex-direction:column;transition:all .35s var(--ease);position:relative;overflow:hidden;cursor:default}
+.svc-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--azure);transform:scaleY(0);transform-origin:bottom;transition:transform .4s var(--ease2)}
+.svc-card:hover{background:var(--white);border-color:rgba(0,115,230,.2);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.09)}
+.svc-card:hover::before{transform:scaleY(1)}
+.svc-n{font-family:var(--font-head);font-size:.63rem;font-weight:700;letter-spacing:.2em;color:var(--azure);margin-bottom:1.3rem}
+.svc-ico{font-size:1.8rem;margin-bottom:1rem;display:block}
+.svc-title{font-family:var(--font-head);font-size:1.05rem;font-weight:800;color:var(--ink);letter-spacing:-.025em;margin-bottom:.65rem}
+.svc-desc{font-size:.8rem;color:var(--slate);line-height:1.72;flex:1;margin-bottom:1.5rem}
+.svc-stack{display:flex;flex-wrap:wrap;gap:.4rem}
+.stk{font-size:.67rem;font-weight:500;color:var(--slate);border:1px solid var(--border);padding:.22rem .65rem;border-radius:4px;background:var(--ivory-2)}
+
+/* ─── INDUSTRIES ─────────────────────────────── */
+#industries{background:var(--navy);position:relative;overflow:hidden}
+.ind-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,115,230,.06) 0%,transparent 60%);pointer-events:none}
+#industries .sec-eyebrow{color:var(--azure-lt)}
+#industries .sec-eyebrow::before{background:var(--azure-lt)}
+#industries .sec-h{color:#fff}
+#industries .sec-h .muted{color:rgba(255,255,255,.28)}
+#industries .sec-p{color:rgba(255,255,255,.45)}
+.ind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem}
+.ind-card{border:1px solid rgba(255,255,255,.07);border-radius:var(--r-lg);padding:2rem;transition:all .35s;cursor:default;position:relative;overflow:hidden;background:rgba(255,255,255,.02)}
+.ind-card-glow{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,115,230,.1),transparent);opacity:0;transition:opacity .3s}
+.ind-card:hover{border-color:rgba(0,115,230,.4);transform:translateY(-5px);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.ind-card:hover .ind-card-glow{opacity:1}
+.ind-ico{font-size:2rem;margin-bottom:1.3rem;display:block;position:relative;z-index:1}
+.ind-title{font-family:var(--font-head);font-size:1.05rem;font-weight:800;color:#fff;margin-bottom:.5rem;letter-spacing:-.02em;position:relative;z-index:1}
+.ind-desc{font-size:.8rem;color:rgba(255,255,255,.4);line-height:1.7;margin-bottom:1.4rem;position:relative;z-index:1}
+.ind-list{list-style:none;display:flex;flex-direction:column;gap:.4rem;position:relative;z-index:1}
+.ind-list li{font-size:.76rem;color:rgba(255,255,255,.5);display:flex;gap:.7rem;align-items:flex-start;line-height:1.5}
+.ind-list li::before{content:'→';color:var(--azure-lt);flex-shrink:0;font-size:.7rem;margin-top:.12rem}
+
+#process{background:var(--ivory)}
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:4.5rem;position:relative}
+.proc-line{position:absolute;top:27px;left:12.5%;right:12.5%;height:1px;background:linear-gradient(90deg,var(--azure),rgba(0,115,230,.1));z-index:0}
+.proc-step{padding:0 1.8rem;position:relative;z-index:1}
+.proc-step:first-child{padding-left:0}
+.proc-step:last-child{padding-right:0}
+.proc-circle{width:54px;height:54px;border-radius:50%;background:var(--white);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:1.6rem;transition:all .35s;position:relative}
+.proc-circle span{font-family:var(--font-head);font-size:.78rem;font-weight:800;color:var(--slate)}
+.proc-step:hover .proc-circle{background:var(--azure);border-color:var(--azure);box-shadow:0 0 0 5px var(--azure-glow)}
+.proc-step:hover .proc-circle span{color:#fff}
+.proc-title{font-family:var(--font-head);font-size:.95rem;font-weight:800;color:var(--ink);margin-bottom:.6rem;letter-spacing:-.02em}
+.proc-desc{font-size:.78rem;color:var(--slate);line-height:1.75}
+.proc-outcome{display:inline-flex;align-items:center;gap:.4rem;margin-top:.8rem;font-size:.7rem;font-weight:600;color:var(--azure);letter-spacing:.04em}
+.proc-outcome::before{content:'✓';background:var(--azure-glow);padding:.1rem .3rem;border-radius:4px}
+
+/* ─── TESTIMONIALS ───────────────────────────── */
+#testimonials{background:var(--white)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.testi-card{border:1px solid var(--border);border-radius:var(--r-lg);padding:2.2rem;display:flex;flex-direction:column;background:var(--ivory);transition:all .3s}
+.testi-card:hover{transform:translateY(-4px);box-shadow:0 18px 54px rgba(0,0,0,.08);border-color:rgba(0,115,230,.15)}
+.testi-stars{color:var(--azure);font-size:.95rem;letter-spacing:.12em;margin-bottom:1.2rem}
+.testi-q{font-size:.88rem;color:var(--slate);line-height:1.78;flex:1;margin-bottom:1.5rem;font-style:italic}
+.testi-q::before{content:'\201C';font-size:1.6rem;font-family:Georgia,serif;color:var(--azure);line-height:.5;display:block;margin-bottom:.5rem}
+.testi-author{display:flex;align-items:center;gap:.9rem;padding-top:1.2rem;border-top:1px solid var(--border)}
+.testi-av{width:40px;height:40px;border-radius:50%;background:var(--navy);display:grid;place-items:center;font-family:var(--font-head);font-size:.78rem;font-weight:800;color:#fff;flex-shrink:0}
+.testi-name{font-family:var(--font-head);font-size:.83rem;font-weight:700;color:var(--ink)}
+.testi-role{font-size:.72rem;color:var(--slate-lt)}
+.testi-feat{background:var(--navy);border-color:var(--navy)}
+.testi-feat .testi-q{color:rgba(255,255,255,.65)}
+.testi-feat .testi-q::before{color:var(--azure-lt)}
+.testi-feat .testi-name{color:#fff}
+.testi-feat .testi-role{color:rgba(255,255,255,.38)}
+.testi-feat .testi-author{border-top-color:rgba(255,255,255,.1)}
+.testi-feat .testi-av{background:var(--azure);color:#fff}
+.testi-feat .testi-stars{color:var(--azure-lt)}
+.testi-feat:hover{box-shadow:0 18px 54px rgba(0,0,0,.25)}
+
+/* ─── WHY ────────────────────────────────────── */
+#why{background:var(--ivory)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.why-items{display:flex;flex-direction:column}
+.why-item{display:flex;align-items:flex-start;gap:1.2rem;padding:1.5rem 0;border-bottom:1px solid var(--border);transition:padding .25s}
+.why-item:first-child{border-top:1px solid var(--border)}
+.why-item:hover{padding-left:.6rem}
+.why-ico{width:42px;height:42px;border-radius:10px;background:var(--white);border:1px solid var(--border);display:grid;place-items:center;font-size:1.1rem;flex-shrink:0;transition:all .25s}
+.why-item:hover .why-ico{background:var(--azure-glow);border-color:rgba(0,115,230,.2)}
+.why-t{font-family:var(--font-head);font-size:.9rem;font-weight:800;color:var(--ink);margin-bottom:.25rem}
+.why-d{font-size:.8rem;color:var(--slate);line-height:1.65}
+/* Visual panel */
+.why-panel{background:var(--navy);border-radius:var(--r-lg);padding:3rem;position:relative;overflow:hidden}
+.why-panel::after{content:'';position:absolute;top:-80px;right:-80px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(255,255,255,.05)}
+.wp-big{font-family:var(--font-head);font-size:clamp(3rem,5.5vw,5.5rem);font-weight:800;letter-spacing:-.06em;color:#fff;line-height:1;margin-bottom:.4rem}
+.wp-big span{background:linear-gradient(90deg,var(--azure-lt),#60c8ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.wp-title{font-family:var(--font-head);font-size:1.08rem;font-weight:700;color:rgba(255,255,255,.9);margin-bottom:.6rem}
+.wp-body{font-size:.82rem;color:rgba(255,255,255,.42);line-height:1.82;margin-bottom:2rem}
+.wp-checks{display:flex;flex-direction:column;gap:.65rem;margin-bottom:2rem;position:relative;z-index:1}
+.wpc{display:flex;align-items:center;gap:.8rem;font-size:.8rem;color:rgba(255,255,255,.6)}
+.wpc::before{content:'✓';min-width:20px;height:20px;border-radius:50%;background:rgba(0,115,230,.25);display:flex;align-items:center;justify-content:center;color:var(--azure-lt);font-size:.7rem;font-weight:700}
+.cert-row{display:flex;flex-wrap:wrap;gap:.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.08);position:relative;z-index:1}
+.cert{font-size:.68rem;font-weight:600;letter-spacing:.06em;color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.14);padding:.3rem .85rem;border-radius:var(--r-sm)}
+
+/* ─── GLOBAL PRESENCE ────────────────────────── */
+#presence{background:var(--white)}
+.offices-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3.5rem}
+.office-card{border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:all .35s var(--ease)}
+.office-card:hover{transform:translateY(-5px);box-shadow:0 20px 60px rgba(0,0,0,.1);border-color:rgba(0,115,230,.2)}
+.office-flag{background:var(--navy);padding:1.8rem 2rem;position:relative;overflow:hidden}
+.office-flag::after{content:'';position:absolute;right:-20px;bottom:-20px;width:80px;height:80px;border-radius:50%;border:1px solid rgba(255,255,255,.06)}
+.office-emoji{font-size:2.2rem;display:block;margin-bottom:.8rem;position:relative;z-index:1}
+.office-region{font-family:var(--font-head);font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--azure-lt);position:relative;z-index:1}
+.office-city{font-family:var(--font-head);font-size:1.2rem;font-weight:800;color:#fff;letter-spacing:-.025em;margin-top:.2rem;position:relative;z-index:1}
+.office-body{padding:1.6rem 2rem}
+.office-label{font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;color:var(--slate-lt);margin-bottom:.4rem}
+.office-detail{font-size:.84rem;font-weight:500;color:var(--ink);margin-bottom:.9rem;line-height:1.4}
+.office-services{display:flex;flex-wrap:wrap;gap:.4rem}
+.o-tag{font-size:.67rem;font-weight:500;color:var(--slate);background:var(--ivory-2);border:1px solid var(--border-md);padding:.2rem .65rem;border-radius:4px}
+.office-hq-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--azure);background:rgba(0,115,230,.08);border:1px solid rgba(0,115,230,.2);padding:.2rem .7rem;border-radius:4px;margin-bottom:.8rem}
+
+/* ─── CTA BAND ───────────────────────────────── */
+#cta-band{background:var(--azure);padding:5.5rem 0}
+.cta-band-inner{display:flex;align-items:center;justify-content:space-between;gap:3rem;flex-wrap:wrap}
+.cta-band-inner h2{font-family:var(--font-head);font-size:clamp(1.7rem,3vw,2.6rem);font-weight:800;letter-spacing:-.04em;color:#fff;max-width:580px;line-height:1.13}
+.cta-band-inner h2 span{display:block;opacity:.65;font-weight:600;font-size:.75em}
+.cta-btns{display:flex;gap:1rem;flex-shrink:0;flex-wrap:wrap}
+.btn-white{font-family:var(--font-head);font-weight:700;font-size:.82rem;letter-spacing:.02em;color:var(--azure);background:#fff;padding:.9rem 2rem;border-radius:var(--r-sm);border:none;cursor:pointer;transition:all .3s}
+.btn-white:hover{background:var(--ivory);transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.btn-glass{font-family:var(--font-head);font-weight:700;font-size:.82rem;letter-spacing:.02em;color:#fff;background:rgba(255,255,255,.15);padding:.9rem 2rem;border-radius:var(--r-sm);border:1.5px solid rgba(255,255,255,.3);cursor:pointer;transition:all .3s}
+.btn-glass:hover{background:rgba(255,255,255,.25);transform:translateY(-2px)}
+
+/* ─── CONTACT ────────────────────────────────── */
+#contact{background:var(--ivory)}
+.contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:5rem;align-items:start}
+.c-form{display:flex;flex-direction:column;gap:1.2rem}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.f-group{display:flex;flex-direction:column;gap:.42rem}
+.f-label{font-family:var(--font-head);font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
+.f-in,.f-sel,.f-ta{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-md);padding:.82rem 1.1rem;font-family:var(--font-body);font-size:.87rem;color:var(--ink);outline:none;transition:all .25s;width:100%;-webkit-appearance:none}
+.f-in:focus,.f-sel:focus,.f-ta:focus{border-color:var(--azure);box-shadow:0 0 0 4px rgba(0,115,230,.1)}
+.f-in::placeholder,.f-ta::placeholder{color:var(--slate-lt)}
+.f-ta{min-height:130px;resize:vertical}
+.f-submit{display:flex;align-items:center;justify-content:center;gap:.7rem;font-family:var(--font-head);font-weight:700;font-size:.84rem;letter-spacing:.03em;color:#fff;background:var(--azure);border:none;border-radius:var(--r-md);padding:1.05rem 2rem;cursor:pointer;transition:all .3s;width:100%}
+.f-submit:hover{background:var(--azure-lt);transform:translateY(-2px);box-shadow:0 14px 40px var(--azure-glow)}
+.f-disc{font-size:.71rem;color:var(--slate-lt);text-align:center;line-height:1.6}
+/* Contact info */
+.c-info{display:flex;flex-direction:column;gap:1.5rem}
+.c-block{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.8rem;overflow:hidden;position:relative}
+.c-block::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--azure),rgba(0,115,230,.2))}
+.c-block-title{font-family:var(--font-head);font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--slate-lt);margin-bottom:1rem}
+.c-row{display:flex;align-items:flex-start;gap:.85rem;margin-bottom:.9rem}
+.c-row:last-child{margin-bottom:0}
+.c-ico{width:34px;height:34px;border-radius:8px;background:var(--ivory-2);border:1px solid var(--border);display:grid;place-items:center;font-size:.9rem;flex-shrink:0}
+.c-key{font-size:.68rem;color:var(--slate-lt);margin-bottom:.1rem;text-transform:uppercase;letter-spacing:.08em}
+.c-val{font-size:.85rem;font-weight:500;color:var(--ink);line-height:1.4}
+.c-links{display:flex;flex-direction:column;gap:.7rem}
+.c-link{display:flex;align-items:center;gap:.6rem;font-size:.84rem;font-weight:500;color:var(--ink);transition:color .2s}
+.c-link:hover{color:var(--azure)}
+.c-link-ico{width:30px;height:30px;border-radius:7px;background:var(--ivory-2);display:grid;place-items:center;font-size:.82rem;flex-shrink:0}
+
+/* ─── FOOTER ─────────────────────────────────── */
+footer{background:var(--ink);padding:5.5rem 0 2.5rem}
+.ft{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3.5rem;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:2.5rem}
+.ft-brand-icon{width:42px;height:42px;border-radius:10px;background:rgba(255,255,255,.06);display:grid;place-items:center;margin-bottom:1.2rem}
+.ft-brand-icon svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8}
+.ft-name{font-family:var(--font-head);font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:.2rem;letter-spacing:-.02em}
+.ft-sub{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:1rem}
+.ft-desc{font-size:.78rem;color:rgba(255,255,255,.32);line-height:1.8;max-width:290px}
+.ft-tagline{font-family:var(--font-head);font-size:.85rem;font-weight:700;color:rgba(255,255,255,.18);margin-top:1.2rem;letter-spacing:-.01em;font-style:italic}
+.ft-socials{display:flex;gap:.6rem;margin-top:1.6rem}
+.ft-soc{width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.1);display:grid;place-items:center;font-size:.78rem;color:rgba(255,255,255,.3);transition:all .25s;cursor:pointer}
+.ft-soc:hover{border-color:var(--azure);color:var(--azure-lt);background:rgba(0,115,230,.1)}
+.ft-col-title{font-size:.64rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:1.3rem}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.ft-col ul li a{font-size:.8rem;color:rgba(255,255,255,.4);transition:color .25s}
+.ft-col ul li a:hover{color:rgba(255,255,255,.85)}
+.ft-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.ft-copy{font-size:.72rem;color:rgba(255,255,255,.18)}
+.ft-legal{display:flex;gap:1.5rem}
+.ft-legal a{font-size:.72rem;color:rgba(255,255,255,.18);transition:color .25s}
+.ft-legal a:hover{color:rgba(255,255,255,.5)}
+
+/* ─── ANIMATIONS ─────────────────────────────── */
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.rev{opacity:0;transform:translateY(26px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.rev.vis{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+/* ─── RESPONSIVE ─────────────────────────────── */
+@media(max-width:1100px){
+  .hero-inner,.about-grid,.contact-grid,.why-grid{grid-template-columns:1fr;gap:3rem}
+  .hero-card{display:none}
+  .hero-p{max-width:100%}
+  .svc-grid,.ind-grid,.testi-grid,.offices-grid{grid-template-columns:1fr 1fr}
+  .proc-grid{grid-template-columns:1fr 1fr;gap:2.5rem}
+  .proc-line{display:none}
+  .ft{grid-template-columns:1fr 1fr;gap:2.5rem}
+  .nav-links,.btn-ghost-nav,.btn-cta-nav{display:none}
+  .burger{display:flex}
+  .mob-nav{display:block}
+  .nav-wrap{padding:0 1.5rem}
+  .wrap{padding:0 1.5rem}
+  .section{padding:5rem 0}
+  .cta-band-inner{flex-direction:column;text-align:center}
+}
+@media(max-width:640px){
+  .svc-grid,.ind-grid,.testi-grid,.ft,.offices-grid{grid-template-columns:1fr}
+  .proc-grid{grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr}
+  h1.hero-h1{font-size:2.8rem}
+  .hero-inner{padding:4rem 1.5rem 3rem}
+  .ann{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ── ANNOUNCE BAR ────────────────────────────── -->
+<div class="ann">
+  🌍 Serving start-ups, enterprises &amp; governments across <strong>4 global regions</strong>
+  <a href="#contact">Schedule your free strategy call →</a>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════════ -->
+<nav id="nav">
+  <div class="nav-wrap">
+
+    <a href="#hero" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="logo-text"><div class="l1">TruVis Tech</div><div class="l2">Technology Division · TruVis International</div></div>
+    </a>
+
+    <ul class="nav-links">
+      <li class="nav-item" data-m="svc">
+        <button class="nav-btn">Services <svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></button>
+        <div class="drop" id="d-svc">
+          <div class="dd"><div class="dd-ico">🌐</div><div><div class="dd-lbl">Web &amp; Digital Platforms</div><div class="dd-txt">Corporate sites, e-commerce &amp; dashboards</div></div></div>
+          <div class="dd"><div class="dd-ico">⚙️</div><div><div class="dd-lbl">Custom Software</div><div class="dd-txt">Cloud-native SaaS, enterprise systems &amp; APIs</div></div></div>
+          <div class="dd"><div class="dd-ico">📱</div><div><div class="dd-lbl">Mobile Applications</div><div class="dd-txt">iOS, Android &amp; cross-platform</div></div></div>
+          <div class="dd"><div class="dd-ico">🤖</div><div><div class="dd-lbl">AI &amp; Automation</div><div class="dd-txt">Agents, ML, analytics &amp; intelligent workflows</div></div></div>
+          <div class="dd"><div class="dd-ico">🥽</div><div><div class="dd-lbl">AR / VR Solutions</div><div class="dd-txt">Immersive experiences across industries</div></div></div>
+          <div class="dd"><div class="dd-ico">🧭</div><div><div class="dd-lbl">Technology Advisory</div><div class="dd-txt">CTO-as-a-Service, architecture &amp; governance</div></div></div>
+        </div>
+      </li>
+      <li class="nav-item" data-m="ind">
+        <button class="nav-btn">Industries <svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></button>
+        <div class="drop narrow" id="d-ind">
+          <div class="dd"><div class="dd-ico">🏛️</div><div><div class="dd-lbl">Government &amp; Public Sector</div></div></div>
+          <div class="dd"><div class="dd-ico">🏦</div><div><div class="dd-lbl">Finance &amp; FinTech</div></div></div>
+          <div class="dd"><div class="dd-ico">🏥</div><div><div class="dd-lbl">Healthcare &amp; MedTech</div></div></div>
+          <div class="dd"><div class="dd-ico">🏪</div><div><div class="dd-lbl">Retail &amp; E-Commerce</div></div></div>
+          <div class="dd"><div class="dd-ico">🎓</div><div><div class="dd-lbl">Education &amp; EdTech</div></div></div>
+          <div class="dd"><div class="dd-ico">🏗️</div><div><div class="dd-lbl">Real Estate &amp; PropTech</div></div></div>
+        </div>
+      </li>
+      <li class="nav-item" data-m="co">
+        <button class="nav-btn">Company <svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></button>
+        <div class="drop narrow" id="d-co">
+          <div class="dd"><div class="dd-ico">🏢</div><div><div class="dd-lbl">About TruVis Tech</div><div class="dd-txt">Our story, mission &amp; values</div></div></div>
+          <div class="dd"><div class="dd-ico">🌍</div><div><div class="dd-lbl">Global Offices</div><div class="dd-txt">Abu Dhabi · London · New York · Nairobi</div></div></div>
+          <div class="dd"><div class="dd-ico">🤝</div><div><div class="dd-lbl">Partnerships</div><div class="dd-txt">Strategic alliances &amp; certifications</div></div></div>
+          <div class="dd"><div class="dd-ico">📰</div><div><div class="dd-lbl">Insights &amp; News</div><div class="dd-txt">Thought leadership &amp; company updates</div></div></div>
+        </div>
+      </li>
+      <li class="nav-item"><a href="#process" class="nav-btn">Our Approach</a></li>
+      <li class="nav-item"><a href="#presence" class="nav-btn">Global Offices</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="#" class="btn-ghost-nav">Company Profile</a>
+      <a href="#contact" class="btn-cta-nav">Free Consultation</a>
+    </div>
+
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-nav" id="mob-nav">
+  <div class="mob-head">Services</div>
+  <a class="mob-a" href="#services">🌐 Web &amp; Digital Platforms</a>
+  <a class="mob-a" href="#services">⚙️ Custom Software Development</a>
+  <a class="mob-a" href="#services">📱 Mobile Applications</a>
+  <a class="mob-a" href="#services">🤖 AI &amp; Automation</a>
+  <a class="mob-a" href="#services">🥽 AR / VR Solutions</a>
+  <a class="mob-a" href="#services">🧭 Technology Advisory</a>
+  <div class="mob-head">Company</div>
+  <a class="mob-a" href="#about">About Us</a>
+  <a class="mob-a" href="#presence">Global Offices</a>
+  <a class="mob-a" href="#industries">Industries</a>
+  <a class="mob-a" href="#process">Our Approach</a>
+  <a class="mob-a" href="#testimonials">Client Stories</a>
+  <a class="mob-a" href="#contact">Contact</a>
+  <a href="#contact" class="mob-cta-btn">Get a Free Consultation →</a>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb1"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-line"></div>
+
+  <div class="hero-inner">
+    <!-- Left copy -->
+    <div>
+      <div class="hero-badge"><span class="hero-badge-dot"></span>Full-Cycle Technology Partner — 4 Global Regions</div>
+      <h1 class="hero-h1">We Build<br><em>Technology</em><br><span class="dim">That Earns Trust.</span></h1>
+      <p class="hero-p">From validated idea to enterprise-grade infrastructure — TruVis Tech designs, engineers and manages scalable digital systems for start-ups, SMEs, enterprises and governments across GCC, Europe, USA and Africa.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-pry">Get a Free Consultation <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        <a href="#services" class="btn-hero-ghost">Explore services <span class="arr">→</span></a>
+      </div>
+      <div class="hero-proof">
+        <div class="proof-label">Trusted by organisations in 4 regions</div>
+        <div class="proof-logos">
+          <span class="p-logo">ADNOC</span>
+          <span class="p-logo">Aldar</span>
+          <span class="p-logo">Jumia</span>
+          <span class="p-logo">Axiom Telecom</span>
+          <span class="p-logo">UAE MoE</span>
+        </div>
+      </div>
+    </div>
+    <!-- Right stats card -->
+    <div class="hero-card">
+      <div class="hc-stats">
+        <div class="hc-stat"><div class="hc-n">6<span>+</span></div><div class="hc-l">Core Disciplines</div></div>
+        <div class="hc-stat"><div class="hc-n">4<span></span></div><div class="hc-l">Global Offices</div></div>
+        <div class="hc-stat"><div class="hc-n">98<span>%</span></div><div class="hc-l">Satisfaction Rate</div></div>
+        <div class="hc-stat"><div class="hc-n">360<span>°</span></div><div class="hc-l">Full-Cycle</div></div>
+      </div>
+      <div class="hc-services">
+        <div class="hc-row"><span class="hc-row-label">🌐 Web &amp; Digital Platforms</span><span class="hc-row-ico">→</span></div>
+        <div class="hc-row"><span class="hc-row-label">⚙️ Custom Software Development</span><span class="hc-row-ico">→</span></div>
+        <div class="hc-row"><span class="hc-row-label">📱 Mobile Applications</span><span class="hc-row-ico">→</span></div>
+        <div class="hc-row"><span class="hc-row-label">🤖 AI &amp; Intelligent Systems</span><span class="hc-row-ico">→</span></div>
+        <div class="hc-row"><span class="hc-row-label">🥽 AR / VR Solutions</span><span class="hc-row-ico">→</span></div>
+        <div class="hc-row"><span class="hc-row-label">🧭 Technology Advisory</span><span class="hc-row-ico">→</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── TRUST STRIP ─────────────────────────────── -->
+<section id="trust">
+  <div class="wrap">
+    <div class="trust-inner">
+      <span class="trust-lbl">Technology partners &amp; certifications</span>
+      <div class="trust-logos">
+        <span class="t-logo">Microsoft Partner</span>
+        <span class="t-logo">AWS Select</span>
+        <span class="t-logo">Google Cloud</span>
+        <span class="t-logo">ISO 27001</span>
+        <span class="t-logo">GITEX 2024</span>
+        <span class="t-logo">UAE DIFC Registered</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     ABOUT
+══════════════════════════════════════════════ -->
+<section id="about" class="section">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <div class="rev">
+          <span class="sec-eyebrow">Who We Are</span>
+          <h2 class="sec-h">A Technology Partner<br><span class="muted">Built on Integrity &amp; Results.</span></h2>
+        </div>
+        <div class="about-quote-block rev d1">
+          <div class="about-quote-text">"Great ideas don't fail because of vision — they fail because of poor execution."</div>
+          <div class="about-quote-attr">— TruVis Tech Founding Principle</div>
+        </div>
+        <div class="about-body rev d2">
+          <p>TruVis Tech is the technology division of <strong>TruVis International Services</strong> — a multi-regional advisory and services group with offices in Abu Dhabi, London, New York and Nairobi.</p>
+          <p>We combine product strategy, software engineering, UX design and compliance advisory into one unified engagement — acting as a <strong>genuine long-term technology partner</strong>, not a transactional vendor. We sit alongside your leadership to define the technology decisions that actually matter.</p>
+          <p>Our multidisciplinary team brings together engineers, designers, strategists, and domain advisors to build systems that are <strong>fast, secure, scalable and aligned to real commercial outcomes</strong>.</p>
+        </div>
+        <div class="about-chips rev d3">
+          <span class="chip">Decision-first advisory</span>
+          <span class="chip">Sprint-based delivery</span>
+          <span class="chip">Governance-aligned builds</span>
+          <span class="chip">Post-launch SLA support</span>
+          <span class="chip">Bilingual EN / AR teams</span>
+          <span class="chip">IP fully owned by client</span>
+        </div>
+      </div>
+      <div class="about-pillars rev d2">
+        <div class="pillar"><div class="p-ico">🎯</div><div><div class="p-title">Product Strategy</div><div class="p-desc">Technology choices aligned to commercial objectives — before a single line of code is written.</div></div></div>
+        <div class="pillar"><div class="p-ico">🛠️</div><div><div class="p-title">Engineering Excellence</div><div class="p-desc">Scalable, robust architectures built to industry standards and designed for long-term maintainability.</div></div></div>
+        <div class="pillar"><div class="p-ico">🎨</div><div><div class="p-title">UX / UI Design</div><div class="p-desc">Intuitive, conversion-focused interfaces that users trust and return to — built on research, not assumptions.</div></div></div>
+        <div class="pillar"><div class="p-ico">🔒</div><div><div class="p-title">Compliance &amp; Security</div><div class="p-desc">Infrastructure meeting regulatory requirements across all four target markets by design, not as an afterthought.</div></div></div>
+        <div class="pillar"><div class="p-ico">📊</div><div><div class="p-title">Data &amp; Analytics</div><div class="p-desc">Turning operational data into actionable intelligence that drives better decisions and measurable ROI.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     SERVICES
+══════════════════════════════════════════════ -->
+<section id="services" class="section">
+  <div class="wrap">
+    <div class="svc-header rev">
+      <div>
+        <span class="sec-eyebrow">Our Services</span>
+        <h2 class="sec-h">Six Capabilities.<br><span class="muted">One Unified Partner.</span></h2>
+      </div>
+      <a href="#contact" class="btn-navy">Discuss Your Project →</a>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card rev">
+        <div class="svc-n">01</div><div class="svc-ico">🌐</div>
+        <div class="svc-title">Web &amp; Digital Platforms</div>
+        <div class="svc-desc">Corporate websites, e-commerce platforms, SaaS dashboards and PWAs — built for speed, SEO and conversion, not just aesthetics. We architect platforms that grow with your business.</div>
+        <div class="svc-stack"><span class="stk">Next.js</span><span class="stk">React</span><span class="stk">E-Commerce</span><span class="stk">Headless CMS</span><span class="stk">PWA</span></div>
+      </div>
+      <div class="svc-card rev d1">
+        <div class="svc-n">02</div><div class="svc-ico">⚙️</div>
+        <div class="svc-title">Custom Software Development</div>
+        <div class="svc-desc">Cloud-native platforms, enterprise systems, internal tools and API architectures tailored to your exact operational needs. No off-the-shelf compromises — purpose-built for your model.</div>
+        <div class="svc-stack"><span class="stk">Cloud-native</span><span class="stk">Microservices</span><span class="stk">REST / GraphQL</span><span class="stk">SaaS</span></div>
+      </div>
+      <div class="svc-card rev d2">
+        <div class="svc-n">03</div><div class="svc-ico">📱</div>
+        <div class="svc-title">Mobile Applications</div>
+        <div class="svc-desc">Native iOS and Android, plus cross-platform applications with high-performance architecture, offline capabilities and clean UX from day one. Designed for engagement and retention.</div>
+        <div class="svc-stack"><span class="stk">React Native</span><span class="stk">Flutter</span><span class="stk">Swift</span><span class="stk">Kotlin</span></div>
+      </div>
+      <div class="svc-card rev d1">
+        <div class="svc-n">04</div><div class="svc-ico">🤖</div>
+        <div class="svc-title">AI &amp; Intelligent Systems</div>
+        <div class="svc-desc">AI agents, automation pipelines, ML models, NLP tools and predictive analytics. We integrate practical AI that delivers measurable ROI — not experimental technology for its own sake.</div>
+        <div class="svc-stack"><span class="stk">LLM Integration</span><span class="stk">ML / MLOps</span><span class="stk">NLP</span><span class="stk">Process Automation</span></div>
+      </div>
+      <div class="svc-card rev d2">
+        <div class="svc-n">05</div><div class="svc-ico">🥽</div>
+        <div class="svc-title">AR / VR Solutions</div>
+        <div class="svc-desc">Immersive augmented and virtual reality experiences for retail, education, real estate, training and healthcare. Where the physical and digital converge to create unforgettable experiences.</div>
+        <div class="svc-stack"><span class="stk">WebXR</span><span class="stk">Unity</span><span class="stk">Unreal</span><span class="stk">Meta Quest</span></div>
+      </div>
+      <div class="svc-card rev d3">
+        <div class="svc-n">06</div><div class="svc-ico">🧭</div>
+        <div class="svc-title">Technology Advisory</div>
+        <div class="svc-desc">Infrastructure planning, digital transformation roadmaps, vendor selection, architecture review and long-term technical governance. Strategy before implementation — always. CTO-as-a-Service available.</div>
+        <div class="svc-stack"><span class="stk">CTO-as-a-Service</span><span class="stk">Cloud Strategy</span><span class="stk">Tech Audit</span><span class="stk">Roadmapping</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     INDUSTRIES
+══════════════════════════════════════════════ -->
+<section id="industries" class="section">
+  <div class="ind-bg"></div>
+  <div class="wrap">
+    <div class="rev" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem">
+      <div>
+        <span class="sec-eyebrow">Industries We Serve</span>
+        <h2 class="sec-h">Built for Your Sector,<br><span class="muted">Not Generic Templates.</span></h2>
+      </div>
+      <p class="sec-p" style="margin-top:0">Domain expertise matters. We embed industry context into every architecture and product decision — because generic solutions create generic results.</p>
+    </div>
+    <div class="ind-grid">
+      <div class="ind-card rev"><div class="ind-card-glow"></div>
+        <span class="ind-ico">🏛️</span>
+        <div class="ind-title">Government &amp; Public Sector</div>
+        <div class="ind-desc">Compliance-aligned, security-hardened platforms built to govern public services at national scale.</div>
+        <ul class="ind-list"><li>E-Government portals &amp; citizen apps</li><li>Smart city &amp; IoT infrastructure</li><li>Document management systems</li><li>Inter-agency data platforms</li></ul>
+      </div>
+      <div class="ind-card rev d1"><div class="ind-card-glow"></div>
+        <span class="ind-ico">🏦</span>
+        <div class="ind-title">Finance &amp; FinTech</div>
+        <div class="ind-desc">Regulated, high-availability platforms for the speed and security modern finance demands.</div>
+        <ul class="ind-list"><li>Payment gateways &amp; digital wallets</li><li>Trading &amp; investment platforms</li><li>KYC / AML automation</li><li>Open banking &amp; BNPL integrations</li></ul>
+      </div>
+      <div class="ind-card rev d2"><div class="ind-card-glow"></div>
+        <span class="ind-ico">🏥</span>
+        <div class="ind-title">Healthcare &amp; MedTech</div>
+        <div class="ind-desc">HIPAA-aware digital health platforms that improve patient outcomes and clinical efficiency.</div>
+        <ul class="ind-list"><li>Patient management &amp; EHR systems</li><li>Telemedicine platforms</li><li>AI-assisted diagnostic tools</li><li>Clinical research data platforms</li></ul>
+      </div>
+      <div class="ind-card rev d1"><div class="ind-card-glow"></div>
+        <span class="ind-ico">🏪</span>
+        <div class="ind-title">Retail &amp; E-Commerce</div>
+        <div class="ind-desc">Commerce platforms that convert browsers into loyal customers and scale with rapid growth.</div>
+        <ul class="ind-list"><li>Multi-vendor marketplaces</li><li>Omnichannel retail platforms</li><li>AI-powered personalisation</li><li>Inventory &amp; logistics systems</li></ul>
+      </div>
+      <div class="ind-card rev d2"><div class="ind-card-glow"></div>
+        <span class="ind-ico">🎓</span>
+        <div class="ind-title">Education &amp; EdTech</div>
+        <div class="ind-desc">Learning platforms combining pedagogy with technology to transform educational experiences.</div>
+        <ul class="ind-list"><li>LMS &amp; digital course platforms</li><li>AR/VR learning environments</li><li>Student performance analytics</li><li>Campus management systems</li></ul>
+      </div>
+      <div class="ind-card rev d3"><div class="ind-card-glow"></div>
+        <span class="ind-ico">🏗️</span>
+        <div class="ind-title">Real Estate &amp; PropTech</div>
+        <div class="ind-desc">Digital platforms modernising how properties are discovered, managed and transacted globally.</div>
+        <ul class="ind-list"><li>Property listing &amp; CRM platforms</li><li>Virtual &amp; AR property tours</li><li>Smart building management</li><li>Investment &amp; portfolio dashboards</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     PROCESS
+══════════════════════════════════════════════ -->
+<section id="process" class="section">
+  <div class="wrap">
+    <div class="rev" style="text-align:center;max-width:620px;margin:0 auto 0">
+      <span class="sec-eyebrow" style="justify-content:center">Our Approach</span>
+      <h2 class="sec-h" style="text-align:center">From Vision to Launch<br><span class="muted">in Four Structured Phases</span></h2>
+      <p class="sec-p" style="max-width:100%;margin:.9rem auto 0;text-align:center">Every engagement follows the same disciplined, transparent framework — whether you're an 8-week MVP or a 2-year enterprise programme.</p>
+    </div>
+    <div class="proc-grid">
+      <div class="proc-line"></div>
+      <div class="proc-step rev">
+        <div class="proc-circle"><span>01</span></div>
+        <div class="proc-title">Discovery &amp; Strategy</div>
+        <div class="proc-desc">We map your objectives, constraints, user journeys and competitive landscape. Nothing is designed before it is deeply understood.</div>
+        <div class="proc-outcome">Shared product blueprint</div>
+      </div>
+      <div class="proc-step rev d1">
+        <div class="proc-circle"><span>02</span></div>
+        <div class="proc-title">Architecture &amp; Design</div>
+        <div class="proc-desc">System architecture, data models, UX wireframes and high-fidelity prototypes — stakeholder-aligned before development begins.</div>
+        <div class="proc-outcome">Validated design system</div>
+      </div>
+      <div class="proc-step rev d2">
+        <div class="proc-circle"><span>03</span></div>
+        <div class="proc-title">Agile Development</div>
+        <div class="proc-desc">Bi-weekly sprints with transparent reporting, continuous QA and structured iteration. You see working software every two weeks.</div>
+        <div class="proc-outcome">Tested, working software</div>
+      </div>
+      <div class="proc-step rev d3">
+        <div class="proc-circle"><span>04</span></div>
+        <div class="proc-title">Launch &amp; Scale</div>
+        <div class="proc-desc">Cloud deployment, performance monitoring, security audits and ongoing SLA-backed support. We don't disappear after go-live.</div>
+        <div class="proc-outcome">Live product + long-term partner</div>
+      </div>
+    </div>
+    <div class="rev" style="text-align:center;margin-top:3.5rem">
+      <a href="#contact" class="btn-pry">Start with a free discovery call →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════════ -->
+<section id="testimonials" class="section">
+  <div class="wrap">
+    <div class="rev" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem;margin-bottom:1rem">
+      <div>
+        <span class="sec-eyebrow">Client Testimonials</span>
+        <h2 class="sec-h">Results Measured in<br><span class="muted">Real Impact.</span></h2>
+      </div>
+      <p class="sec-p" style="margin-top:0">We let outcomes speak. Here is what our clients say about working with TruVis Tech.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card testi-feat rev">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-q">TruVis Tech didn't just build our platform — they helped us rethink our entire digital strategy. They understood our regulatory environment from day one and delivered a product our clients actually love to use.</div>
+        <div class="testi-author">
+          <div class="testi-av">AR</div>
+          <div><div class="testi-name">Ahmed R.</div><div class="testi-role">CTO, Regional FinTech Start-up · Dubai, UAE</div></div>
+        </div>
+      </div>
+      <div class="testi-card rev d1">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-q">From the first discovery session to post-launch support, the TruVis team was exceptional. Our government portal went live on time, on budget, and has been praised by stakeholders at every level of the ministry.</div>
+        <div class="testi-author">
+          <div class="testi-av">SF</div>
+          <div><div class="testi-name">Sarah F.</div><div class="testi-role">Director of Digital Transformation, Public Sector · Riyadh, KSA</div></div>
+        </div>
+      </div>
+      <div class="testi-card rev d2">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-q">We needed a partner that could move fast without cutting corners. TruVis delivered our MVP in 8 weeks. Since launch we raised a Series A and onboarded 40,000 users — the tech has never let us down.</div>
+        <div class="testi-author">
+          <div class="testi-av">MK</div>
+          <div><div class="testi-name">Michael K.</div><div class="testi-role">Co-Founder &amp; CEO, EdTech Start-up · Nairobi, Kenya</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     WHY TRUVIS
+══════════════════════════════════════════════ -->
+<section id="why" class="section">
+  <div class="wrap">
+    <div class="why-grid">
+      <div>
+        <div class="rev">
+          <span class="sec-eyebrow">Why TruVis Tech</span>
+          <h2 class="sec-h">A Partner That Thinks<br><span class="muted">Beyond the Code.</span></h2>
+          <p class="sec-p">We are not a dev shop. We are a strategic technology partner that happens to build world-class software — with governance, transparency and commercial alignment at our core.</p>
+        </div>
+        <div class="why-items">
+          <div class="why-item rev d1"><div class="why-ico">🌍</div><div><div class="why-t">Multi-Regional Execution Capability</div><div class="why-d">Active delivery across GCC, Europe, USA and Africa — with local cultural, linguistic and regulatory knowledge in each market.</div></div></div>
+          <div class="why-item rev d1"><div class="why-ico">🎯</div><div><div class="why-t">Strategy Before Development</div><div class="why-d">Every engagement starts with a discovery phase. We align on goals, constraints and success metrics before writing a single line of code.</div></div></div>
+          <div class="why-item rev d2"><div class="why-ico">🤝</div><div><div class="why-t">Bilingual Teams (English / Arabic)</div><div class="why-d">Our teams communicate fluently in both languages, reducing friction and bridging cultural gaps for regional clients and their stakeholders.</div></div></div>
+          <div class="why-item rev d2"><div class="why-ico">🔍</div><div><div class="why-t">Radical Transparency &amp; Accountability</div><div class="why-d">Bi-weekly sprint demos, shared project dashboards and clear SLA-backed governance throughout every engagement. No surprises.</div></div></div>
+          <div class="why-item rev d3"><div class="why-ico">📈</div><div><div class="why-t">Built to Scale With You</div><div class="why-d">Architectures designed for future growth — not just what you need today, but what you'll need in three years when your user base multiplies.</div></div></div>
+        </div>
+      </div>
+      <div class="why-panel rev d2">
+        <div class="wp-big">98<span>%</span></div>
+        <div class="wp-title">Client satisfaction rate across all engagements, globally.</div>
+        <div class="wp-body">From 8-week start-up MVPs to multi-year enterprise programmes across four continents, our clients return — and refer. That is the metric we hold ourselves to above all others.</div>
+        <div class="wp-checks">
+          <div class="wpc">No surprise costs — fixed or milestone-based billing</div>
+          <div class="wpc">IP fully owned by you from day one</div>
+          <div class="wpc">SLA-backed post-launch support as standard</div>
+          <div class="wpc">NDA and data privacy on every engagement</div>
+          <div class="wpc">Dedicated project lead, always reachable</div>
+        </div>
+        <div class="cert-row">
+          <span class="cert">ISO 27001</span>
+          <span class="cert">AWS Partner</span>
+          <span class="cert">Google Cloud</span>
+          <span class="cert">GDPR Ready</span>
+          <span class="cert">UAE DIFC</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     GLOBAL PRESENCE
+══════════════════════════════════════════════ -->
+<section id="presence" class="section">
+  <div class="wrap">
+    <div class="rev" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:2rem;margin-bottom:1rem">
+      <div>
+        <span class="sec-eyebrow">Global Offices</span>
+        <h2 class="sec-h">We Are Where<br><span class="muted">Our Clients Are.</span></h2>
+      </div>
+      <p class="sec-p" style="margin-top:0">Four offices across four continents — enabling local expertise with global delivery capability. Reach us in your timezone, in your language.</p>
+    </div>
+    <div class="offices-grid">
+      <!-- Abu Dhabi -->
+      <div class="office-card rev">
+        <div class="office-flag">
+          <span class="office-emoji">🇦🇪</span>
+          <div class="office-region">GCC Headquarters</div>
+          <div class="office-city">Abu Dhabi</div>
+        </div>
+        <div class="office-body">
+          <div class="office-hq-badge">⭐ Global HQ</div>
+          <div class="office-label">Address</div>
+          <div class="office-detail">Abu Dhabi Global Market (ADGM)<br>Al Maryah Island, UAE</div>
+          <div class="office-label">Coverage</div>
+          <div class="office-detail">UAE · KSA · Qatar · Kuwait · Bahrain · Oman</div>
+          <div class="office-services">
+            <span class="o-tag">Full Services</span>
+            <span class="o-tag">Advisory</span>
+            <span class="o-tag">Gov &amp; Enterprise</span>
+          </div>
+        </div>
+      </div>
+      <!-- London -->
+      <div class="office-card rev d1">
+        <div class="office-flag">
+          <span class="office-emoji">🇬🇧</span>
+          <div class="office-region">European Office</div>
+          <div class="office-city">London</div>
+        </div>
+        <div class="office-body">
+          <div class="office-label">Address</div>
+          <div class="office-detail">22 Bishopsgate<br>London, EC2N 4BQ, United Kingdom</div>
+          <div class="office-label">Coverage</div>
+          <div class="office-detail">UK · EU · MENA (cross-regional)</div>
+          <div class="office-services">
+            <span class="o-tag">FinTech</span>
+            <span class="o-tag">Enterprise</span>
+            <span class="o-tag">Advisory</span>
+          </div>
+        </div>
+      </div>
+      <!-- New York -->
+      <div class="office-card rev d2">
+        <div class="office-flag">
+          <span class="office-emoji">🇺🇸</span>
+          <div class="office-region">Americas Office</div>
+          <div class="office-city">New York</div>
+        </div>
+        <div class="office-body">
+          <div class="office-label">Address</div>
+          <div class="office-detail">One World Trade Center<br>New York, NY 10007, USA</div>
+          <div class="office-label">Coverage</div>
+          <div class="office-detail">USA · Canada · Latin America</div>
+          <div class="office-services">
+            <span class="o-tag">AI / ML</span>
+            <span class="o-tag">SaaS</span>
+            <span class="o-tag">Start-ups</span>
+          </div>
+        </div>
+      </div>
+      <!-- Nairobi -->
+      <div class="office-card rev d3">
+        <div class="office-flag">
+          <span class="office-emoji">🇰🇪</span>
+          <div class="office-region">Africa Office</div>
+          <div class="office-city">Nairobi</div>
+        </div>
+        <div class="office-body">
+          <div class="office-label">Address</div>
+          <div class="office-detail">Westlands Business Park<br>Nairobi, Kenya</div>
+          <div class="office-label">Coverage</div>
+          <div class="office-detail">Kenya · Nigeria · Ghana · South Africa</div>
+          <div class="office-services">
+            <span class="o-tag">MobileTech</span>
+            <span class="o-tag">FinTech</span>
+            <span class="o-tag">EdTech</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     CTA BAND
+══════════════════════════════════════════════ -->
+<section id="cta-band">
+  <div class="wrap">
+    <div class="cta-band-inner rev">
+      <h2>Ready to Build Technology<br>That Earns Trust?<span>First consultation is always free — no sales pressure, just expert guidance.</span></h2>
+      <div class="cta-btns">
+        <a href="#contact" class="btn-white">Book a Strategy Call</a>
+        <a href="#" class="btn-glass">Download Company Profile</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     CONTACT
+══════════════════════════════════════════════ -->
+<section id="contact" class="section">
+  <div class="wrap">
+    <div class="rev" style="margin-bottom:3.5rem">
+      <span class="sec-eyebrow">Get In Touch</span>
+      <h2 class="sec-h">Start Your Project Today.</h2>
+      <p class="sec-p">Tell us about your challenge. Our advisors respond within 24 business hours with an initial assessment — no obligation, no sales pressure, just honest expert guidance.</p>
+    </div>
+    <div class="contact-grid">
+      <!-- Form -->
+      <div class="c-form rev">
+        <div class="f-row">
+          <div class="f-group"><label class="f-label">First Name *</label><input class="f-in" type="text" placeholder="Ahmed"></div>
+          <div class="f-group"><label class="f-label">Last Name *</label><input class="f-in" type="text" placeholder="Al Rashidi"></div>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label class="f-label">Work Email *</label><input class="f-in" type="email" placeholder="ahmed@company.com"></div>
+          <div class="f-group"><label class="f-label">Phone / WhatsApp</label><input class="f-in" type="tel" placeholder="+971 50 000 0000"></div>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label class="f-label">Organisation</label><input class="f-in" type="text" placeholder="Company or Government Entity"></div>
+          <div class="f-group">
+            <label class="f-label">Region</label>
+            <select class="f-sel">
+              <option value="">Select your region…</option>
+              <option>GCC (UAE, KSA, Qatar, Kuwait…)</option>
+              <option>Europe (UK, EU)</option>
+              <option>USA / Americas</option>
+              <option>Africa</option>
+              <option>Other / Global</option>
+            </select>
+          </div>
+        </div>
+        <div class="f-group">
+          <label class="f-label">Service of Interest</label>
+          <select class="f-sel">
+            <option value="">Select a service…</option>
+            <option>Web &amp; Digital Platform</option>
+            <option>Custom Software Development</option>
+            <option>Mobile Application</option>
+            <option>AI &amp; Automation</option>
+            <option>AR / VR Solution</option>
+            <option>Technology Advisory / CTO-as-a-Service</option>
+            <option>Not sure — I need guidance first</option>
+          </select>
+        </div>
+        <div class="f-group"><label class="f-label">Tell Us About Your Project *</label><textarea class="f-ta" placeholder="Describe your challenge, goal or idea. The more context you share, the better prepared our advisors will be for our first call…"></textarea></div>
+        <button class="f-submit" id="submitBtn">Send My Project Brief <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+        <p class="f-disc">All enquiries are treated with strict confidentiality. NDA available on request. By submitting you agree to our Privacy Policy.</p>
+      </div>
+      <!-- Info -->
+      <div class="c-info rev d2">
+        <div class="c-block">
+          <div class="c-block-title">Contact Details</div>
+          <div class="c-row"><div class="c-ico">📧</div><div><div class="c-key">Email</div><div class="c-val">tech@truvis.com</div></div></div>
+          <div class="c-row"><div class="c-ico">📱</div><div><div class="c-key">WhatsApp / Phone</div><div class="c-val">+971 2 000 0000</div></div></div>
+          <div class="c-row"><div class="c-ico">⏱️</div><div><div class="c-key">Response Time</div><div class="c-val">Within 24 business hours</div></div></div>
+        </div>
+        <div class="c-block">
+          <div class="c-block-title">Global Offices</div>
+          <div class="c-row"><div class="c-ico">🇦🇪</div><div><div class="c-key">GCC HQ</div><div class="c-val">Abu Dhabi, UAE (ADGM)</div></div></div>
+          <div class="c-row"><div class="c-ico">🇬🇧</div><div><div class="c-key">Europe</div><div class="c-val">London, United Kingdom</div></div></div>
+          <div class="c-row"><div class="c-ico">🇺🇸</div><div><div class="c-key">Americas</div><div class="c-val">New York, USA</div></div></div>
+          <div class="c-row"><div class="c-ico">🇰🇪</div><div><div class="c-key">Africa</div><div class="c-val">Nairobi, Kenya</div></div></div>
+        </div>
+        <div class="c-block">
+          <div class="c-block-title">Quick Actions</div>
+          <div class="c-links">
+            <a href="#" class="c-link"><div class="c-link-ico">📅</div>Book a Video Call (Calendly)</a>
+            <a href="#" class="c-link"><div class="c-link-ico">📄</div>Download Company Profile PDF</a>
+            <a href="#" class="c-link"><div class="c-link-ico">💼</div>Connect on LinkedIn</a>
+            <a href="#" class="c-link"><div class="c-link-ico">💬</div>Chat on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <!-- Brand -->
+      <div>
+        <div class="ft-brand-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <div class="ft-name">TruVis Tech</div>
+        <div class="ft-sub">A Division of TruVis International Services</div>
+        <div class="ft-desc">Where Trust Creates True Vision. Full-cycle technology partners for growth-focused organisations across GCC, Europe, USA and Africa.</div>
+        <div class="ft-tagline">"Build. Launch. Scale. Trust."</div>
+        <div class="ft-socials">
+          <div class="ft-soc" title="LinkedIn">in</div>
+          <div class="ft-soc" title="X / Twitter">𝕏</div>
+          <div class="ft-soc" title="YouTube">▶</div>
+          <div class="ft-soc" title="WhatsApp">💬</div>
+        </div>
+      </div>
+      <!-- Services -->
+      <div class="ft-col">
+        <div class="ft-col-title">Services</div>
+        <ul>
+          <li><a href="#services">Web &amp; Digital Platforms</a></li>
+          <li><a href="#services">Custom Software</a></li>
+          <li><a href="#services">Mobile Applications</a></li>
+          <li><a href="#services">AI &amp; Automation</a></li>
+          <li><a href="#services">AR / VR Solutions</a></li>
+          <li><a href="#services">Technology Advisory</a></li>
+        </ul>
+      </div>
+      <!-- Company -->
+      <div class="ft-col">
+        <div class="ft-col-title">Company</div>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#presence">Global Offices</a></li>
+          <li><a href="#industries">Industries</a></li>
+          <li><a href="#process">Our Approach</a></li>
+          <li><a href="#testimonials">Client Stories</a></li>
+          <li><a href="#">Company Profile PDF</a></li>
+        </ul>
+      </div>
+      <!-- Contact -->
+      <div class="ft-col">
+        <div class="ft-col-title">Contact</div>
+        <ul>
+          <li><a href="mailto:tech@truvis.com">tech@truvis.com</a></li>
+          <li><a href="#">+971 2 000 0000 (UAE)</a></li>
+          <li><a href="#contact">Request Consultation</a></li>
+          <li><a href="#">Book a Video Call</a></li>
+          <li><a href="#">WhatsApp Business</a></li>
+          <li><a href="#">LinkedIn Page</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span class="ft-copy">© 2025 TruVis Tech. A division of TruVis International Services. All rights reserved. Abu Dhabi · London · New York · Nairobi</span>
+      <div class="ft-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+// ── Nav scroll effect
+const nav = document.getElementById('nav');
+const annH = document.querySelector('.ann')?.offsetHeight || 0;
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+}, {passive:true});
+
+// ── Dropdown menus (click-based, accessibility-friendly)
+const items = document.querySelectorAll('.nav-item[data-m]');
+items.forEach(item => {
+  const btn = item.querySelector('.nav-btn');
+  btn && btn.addEventListener('click', e => {
+    const open = item.classList.contains('open');
+    items.forEach(i => i.classList.remove('open'));
+    if (!open) item.classList.add('open');
+    e.stopPropagation();
+  });
+});
+document.addEventListener('click', () => items.forEach(i => i.classList.remove('open')));
+document.addEventListener('keydown', e => { if(e.key==='Escape') items.forEach(i=>i.classList.remove('open')); });
+
+// ── Mobile menu
+const burger = document.getElementById('burger');
+const mobNav = document.getElementById('mob-nav');
+burger.addEventListener('click', () => {
+  const open = mobNav.classList.toggle('open');
+  burger.classList.toggle('open');
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+mobNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  mobNav.classList.remove('open');
+  burger.classList.remove('open');
+  document.body.style.overflow = '';
+}));
+
+// ── Scroll reveal
+const revEls = document.querySelectorAll('.rev');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('vis'); io.unobserve(e.target); } });
+}, {threshold:.08, rootMargin:'0px 0px -50px 0px'});
+revEls.forEach(r => io.observe(r));
+
+// ── Smooth anchor scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
+});
+
+// ── Form submit demo
+const submitBtn = document.getElementById('submitBtn');
+submitBtn && submitBtn.addEventListener('click', () => {
+  submitBtn.innerHTML = '✓ Sent! We\'ll be in touch within 24 hours.';
+  submitBtn.style.background = '#16a34a';
+  submitBtn.disabled = true;
+  setTimeout(() => {
+    submitBtn.innerHTML = 'Send My Project Brief <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h10M8 3l4 4-4 4"/></svg>';
+    submitBtn.style.background = '';
+    submitBtn.disabled = false;
+  }, 5000);
+});
+</script>
+</body>
+</html>
